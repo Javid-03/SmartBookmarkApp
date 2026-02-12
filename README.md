@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bookmark Manager
 
-## Getting Started
+A simple authenticated bookmark manager that allows users to sign in with Google and securely save, view, and delete personal bookmarks.  
+Built using Next.js App Router and Supabase, with database-level security enforced through Row Level Security (RLS).
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Next.js (App Router)
+- Supabase (Authentication, Postgres Database, Realtime)
+- Tailwind CSS
+- React Icons
+- Vercel (Deployment)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Challenges Faced
 
-## Learn More
+- Managing Supabase authentication lifecycle correctly in React. Initial attempts using `getUser()` caused race conditions and aborted requests.
 
-To learn more about Next.js, take a look at the following resources:
+- Handling Google OAuth redirects across environments. Hardcoded localhost URLs failed after deployment and had to be replaced with dynamic origin handling.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Implementing Row Level Security (RLS) correctly to ensure users could only access their own bookmarks instead of relying on insecure frontend filtering.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Fixing URL handling where user-entered links without `https://` were treated as relative paths (e.g., `/google.com`).
 
-## Deploy on Vercel
+- Ensuring session persistence across refreshes and multiple tabs, which required proper Supabase client configuration.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Getting Supabase Realtime subscriptions working so that bookmark changes reflected instantly without manual refresh.
